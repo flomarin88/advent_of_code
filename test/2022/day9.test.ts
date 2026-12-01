@@ -1,5 +1,5 @@
+import * as assert from 'node:assert'
 import { Day9 } from '../../src/2022/day9'
-import * as assert from 'assert'
 
 describe('2022 - Day 9', () => {
   const day = new Day9()
@@ -15,7 +15,7 @@ describe('2022 - Day 9', () => {
         'D 1\n' +
         'L 5\n' +
         'R 2'
-  
+
       const result = day.solveForPartOne(input)
 
       assert.equal(result, 13)
@@ -33,12 +33,12 @@ describe('2022 - Day 9', () => {
         'D 1\n' +
         'L 5\n' +
         'R 2'
-    
+
       const result = day.solveForPartTwo(input)
-    
+
       assert.equal(result, 1)
     })
-  
+
     it('counts the number of unique locations where 9-Tail was (larger)', () => {
       const input =
         'R 5\n' +

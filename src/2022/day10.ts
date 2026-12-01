@@ -5,13 +5,11 @@ class Device {
   private _signal: number = 1
   private _crt: string = ''
 
-  constructor() {}
-
   incrementCycle() {
     this.draw()
     this._cycle += 1
   }
-  
+
   noop() {
     this.incrementCycle()
   }
@@ -29,7 +27,7 @@ class Device {
   public get cycle(): number {
     return this._cycle
   }
-  
+
   public get crt(): string {
     const result = this._crt.match(/.{1,40}/g)
     if (result) {
@@ -41,12 +39,11 @@ class Device {
   spritePositions(): [number, number, number] {
     return [this._signal - 1, this._signal, this._signal + 1]
   }
-  
-  draw()  {
+
+  draw() {
     if (this.spritePositions().includes(this._cycle % 40)) {
       this._crt += '#'
-    }
-    else {
+    } else {
       this._crt += '.'
     }
   }
@@ -78,7 +75,7 @@ export class Day10 extends Day {
   solveForPartTwo(input: string): string {
     const device = new Device()
     const lines = input.split('\n')
-    lines.forEach(line => {
+    lines.forEach((line) => {
       if (line === 'noop') {
         device.noop()
       } else {

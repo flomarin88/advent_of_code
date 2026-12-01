@@ -19,6 +19,7 @@ pnpm new 3 b      # (manuel) ajoute l'exemple partie 2 au test
 - `pnpm new` attend l'heure de déblocage du puzzle si besoin (minuit heure de New York).
 - `submit` refuse localement une réponse déjà refusée, hors bornes « too high / too low », pendant le délai imposé, ou si l'exemple échoue (`--force` pour passer outre).
 - Une fois validée, la réponse devient un test de non-régression dans `pnpm dev` / `pnpm test`.
+- Qualité : `pnpm lint` (Biome, format + lint), `pnpm fix` pour corriger, `pnpm typecheck`.
 - Inputs et état des soumissions : `resources/<année>/`, ignorés par git. Autre année : `--year 2024` ou `AOC_YEAR`.
 
 ---
@@ -53,22 +54,22 @@ npm install
 
 ## Main dependencies
 
-* [TypeScript](https://www.typescriptlang.org/)
-* [`ts-node`](https://github.com/TypeStrong/ts-node) for development server
-* [ESLint](https://eslint.org/) for linting
-* [`typescript-eslint`](https://github.com/typescript-eslint/typescript-eslint) for ESLint plugins to support TypeScript
-* [Prettier](https://prettier.io/) for formatting source code
-* [Mocha](https://mochajs.org/) for testing
+- [TypeScript](https://www.typescriptlang.org/)
+- [`ts-node`](https://github.com/TypeStrong/ts-node) for development server
+- [ESLint](https://eslint.org/) for linting
+- [`typescript-eslint`](https://github.com/typescript-eslint/typescript-eslint) for ESLint plugins to support TypeScript
+- [Prettier](https://prettier.io/) for formatting source code
+- [Mocha](https://mochajs.org/) for testing
 
 ## npm scripts
 
-npm script | description
---- | ---
-`build` | Compile TypeScript source code to JavaScript
-`lint` | Typecheck, lint and format TypeScript source code
-`serve` | Run TypeScript source code directly with `ts-node`
-`start` | Run compiled JavaScript code
-`test` | Run tests with Mocha
+| npm script | description                                        |
+| ---------- | -------------------------------------------------- |
+| `build`    | Compile TypeScript source code to JavaScript       |
+| `lint`     | Typecheck, lint and format TypeScript source code  |
+| `serve`    | Run TypeScript source code directly with `ts-node` |
+| `start`    | Run compiled JavaScript code                       |
+| `test`     | Run tests with Mocha                               |
 
 ## License
 

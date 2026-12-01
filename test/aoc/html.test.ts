@@ -8,7 +8,9 @@ describe('aoc - parsing du puzzle', () => {
     const p = parsePuzzle(f.part1Page)
     expect(p.title).toBe('Day 1: Trebuchet?!')
     expect(p.parts).toHaveLength(1)
-    expect(p.parts[0].example).toBe('1abc2\npqr3stu8vwx\na<1b2c3d4e5f\ntreb7uchet\n')
+    expect(p.parts[0].example).toBe(
+      '1abc2\npqr3stu8vwx\na<1b2c3d4e5f\ntreb7uchet\n',
+    )
     expect(p.parts[0].expected).toBe('142')
     expect(p.solved).toEqual([])
   })
@@ -47,6 +49,8 @@ describe('aoc - garde-fous de soumission', () => {
     expect(rejectReason(part, '42')).toBeUndefined()
   })
   it('refuse une partie déjà validée', () => {
-    expect(rejectReason({ wrong: [], correct: '7' }, '8')).toContain('déjà validée avec 7')
+    expect(rejectReason({ wrong: [], correct: '7' }, '8')).toContain(
+      'déjà validée avec 7',
+    )
   })
 })

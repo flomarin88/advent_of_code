@@ -1,5 +1,5 @@
+import * as assert from 'node:assert'
 import { Day4 } from '../../src/2022/day4'
-import * as assert from 'assert'
 
 describe('2022 - Day 4', () => {
   const day = new Day4()
@@ -18,7 +18,7 @@ describe('2022 - Day 4', () => {
       assert.equal(result, 2)
     })
   })
-  
+
   describe('Part 2', () => {
     it('counts overlapping ranges', () => {
       const input =
@@ -28,9 +28,9 @@ describe('2022 - Day 4', () => {
         '2-8,3-7\n' +
         '6-6,4-6\n' +
         '2-6,4-8\n'
-      
+
       const result = day.solveForPartTwo(input)
-      
+
       assert.equal(result, 4)
     })
   })

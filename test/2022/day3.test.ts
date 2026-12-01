@@ -1,4 +1,4 @@
-import * as assert from 'assert'
+import * as assert from 'node:assert'
 import { Day3 } from '../../src/2022/day3'
 
 describe('2022 - Day 03', () => {
@@ -49,13 +49,13 @@ describe('2022 - Day 03', () => {
         'vJrwpWtwJgWrhcsFMMfFFhFp\n' +
         'jqHRNqRjqzjGDLGLrsFMfFZSrLrFZsSL\n' +
         'PmmdzqPrVvPwwTWBwg'
-    
+
       const result = day.solveForPartTwo(input)
-    
+
       assert.deepEqual(result, 18)
     })
-    
-    it('finds the common letter between 3 lines', () => {
+
+    it('sums the common letters of every group of 3 lines', () => {
       const input =
         'vJrwpWtwJgWrhcsFMMfFFhFp\n' +
         'jqHRNqRjqzjGDLGLrsFMfFZSrLrFZsSL\n' +
@@ -68,16 +68,16 @@ describe('2022 - Day 03', () => {
 
       assert.deepEqual(result, 70)
     })
-    
+
     it('returns the common letter in chunks', () => {
       const input = [
         'vJrwpWtwJgWrhcsFMMfFFhFp',
         'jqHRNqRjqzjGDLGLrsFMfFZSrLrFZsSL',
-        'PmmdzqPrVvPwwTWBwg'
+        'PmmdzqPrVvPwwTWBwg',
       ]
-      
+
       const result = day.letterInChunk(input)
-      
+
       assert.equal(result, 'r')
     })
   })

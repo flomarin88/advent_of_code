@@ -1,5 +1,5 @@
+import * as assert from 'node:assert'
 import { Day6 } from '../../src/2022/day6'
-import * as assert from 'assert'
 
 describe('2022 - Day 6', () => {
   const day = new Day6()

@@ -37,7 +37,9 @@ class Monkey {
 
   private inspectAndThrow(item: number, relief: boolean): Thrown {
     const afterOperation = this.operation(item)
-    const newWorryLevel = relief ? Monkey.getsBored(afterOperation) : afterOperation % this.allDivisors
+    const newWorryLevel = relief
+      ? Monkey.getsBored(afterOperation)
+      : afterOperation % this.allDivisors
     return {
       monkeyId:
         newWorryLevel % this.throwOptions.divisibleBy === 0
@@ -54,7 +56,7 @@ class Monkey {
   public received(item: number) {
     this.items.push(item)
   }
-  
+
   toString(): string {
     return `Monkey ${this.id}: ${this.items.join(', ')}`
   }
@@ -127,10 +129,15 @@ export class Day11 extends Day {
       }, new Monkey())
       monkeys.push(monkey)
       return monkeys
-    }, new Array<Monkey>())
-    
-    const allDivisors = monkeys.reduce((modulo, monkey) => modulo * monkey.throwOptions.divisibleBy, 1)
-    monkeys.forEach(monkey => monkey.allDivisors = allDivisors)
+    }, [] as Monkey[])
+
+    const allDivisors = monkeys.reduce(
+      (modulo, monkey) => modulo * monkey.throwOptions.divisibleBy,
+      1,
+    )
+    monkeys.forEach((monkey) => {
+      monkey.allDivisors = allDivisors
+    })
     return monkeys
   }
 
@@ -145,12 +152,12 @@ export class Day11 extends Day {
       }
     }
     const bestTwoInspectors = monkeys
-      .map(monkey => monkey.inspectionCounter)
+      .map((monkey) => monkey.inspectionCounter)
       .sort((a, b) => b - a)
       .slice(0, 2)
     return bestTwoInspectors[0] * bestTwoInspectors[1]
   }
-  
+
   solveForPartOne(input: string): number {
     return this.solve(input, 20, true)
   }
@@ -158,8 +165,8 @@ export class Day11 extends Day {
   solveForPartTwo(input: string): number {
     return this.solve(input, 10000, false)
   }
-  
+
   toString(monkeys: Monkey[]): string {
-    return monkeys.map(monkey => monkey.toString()).join('\n')
+    return monkeys.map((monkey) => monkey.toString()).join('\n')
   }
 }

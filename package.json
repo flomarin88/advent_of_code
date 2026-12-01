@@ -13,7 +13,8 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "build": "tsc --build",
-    "lint": "tsc --noEmit && eslint \\\"**/*.ts\\\" --quiet --fix"
+    "lint": "biome check",
+    "fix": "biome check --write"
   },
   "repository": {
     "type": "git",
@@ -31,13 +32,8 @@
   },
   "homepage": "https://github.com/bobaekang/minimal-typescript-setup#readme",
   "devDependencies": {
+    "@biomejs/biome": "2.6.7",
     "@types/node": "24.19.2",
-    "@typescript-eslint/eslint-plugin": "5.48.1",
-    "@typescript-eslint/parser": "5.48.1",
-    "eslint": "8.31.0",
-    "eslint-config-prettier": "8.6.0",
-    "eslint-plugin-prettier": "4.2.1",
-    "prettier": "2.8.2",
     "ts-node": "10.9.1",
     "tsx": "^4.23.15",
     "typescript": "5.9.3",

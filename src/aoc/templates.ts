@@ -6,7 +6,7 @@ function templateLiteral(text: string): string {
     .replace(/\\/g, '\\\\')
     .replace(/`/g, '\\`')
     .replace(/\$\{/g, '\\${')
-  return '`\n' + escaped + '\n`'
+  return `\`\n${escaped}\n\``
 }
 
 function valueLiteral(expected: string | undefined): string {
@@ -33,7 +33,7 @@ export function exampleTest(
 }
 
 export function solutionFile(): string {
-  return `import { Answer } from '../aoc/input'
+  return `import type { Answer } from '../aoc/input'
 
 export function part1(input: string): Answer {
   const lines = input.split('\\n')

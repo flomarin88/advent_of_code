@@ -1,4 +1,4 @@
-import { existsSync, readFileSync, writeFileSync } from 'fs'
+import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { paths } from './config'
 
 export type Part = 1 | 2
@@ -29,7 +29,7 @@ export function loadState(year: number, day: number): DayState {
 }
 
 export function saveState(year: number, day: number, state: DayState): void {
-  writeFileSync(paths.state(year, day), JSON.stringify(state, null, 2) + '\n')
+  writeFileSync(paths.state(year, day), `${JSON.stringify(state, null, 2)}\n`)
 }
 
 /** Raison de refuser la soumission de `answer`, ou undefined si elle est envoyable. */

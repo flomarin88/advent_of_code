@@ -1,12 +1,12 @@
+import * as assert from 'node:assert'
 import { Day13 } from '../../src/2022/day13'
-import * as assert from "assert";
 
 describe('2022 - Day 13', () => {
   const day = new Day13()
-  
+
   describe('Part 1', () => {
     it('sums the indices of pairs of packets received in right order', () => {
-      const input = 
+      const input =
         '[1,1,3,1,1]\n' +
         '[1,1,5,1,1]\n' +
         '\n' +
@@ -30,9 +30,9 @@ describe('2022 - Day 13', () => {
         '\n' +
         '[1,[2,[3,[4,[5,6,7]]]],8,9]\n' +
         '[1,[2,[3,[4,[5,6,0]]]],8,9]'
-      
+
       const result = day.solveForPartOne(input)
-      
+
       assert.equal(result, 13)
     })
   })

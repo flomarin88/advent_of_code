@@ -1,9 +1,9 @@
+import * as assert from 'node:assert'
 import { Day10 } from '../../src/2022/day10'
-import * as assert from 'assert'
 
 describe('2022 - Day 10', () => {
   const day = new Day10()
-  
+
   const input =
     'addx 15\n' +
     'addx -11\n' +
@@ -151,7 +151,7 @@ describe('2022 - Day 10', () => {
     'noop\n' +
     'noop\n' +
     'noop'
-  
+
   describe('Part 1', () => {
     it('sums signal strenghts', () => {
       const result = day.solveForPartOne(input)
@@ -159,18 +159,19 @@ describe('2022 - Day 10', () => {
       assert.equal(result, 13140)
     })
   })
-  
+
   describe('Part 2', () => {
     it('draws letters', () => {
       const result = day.solveForPartTwo(input)
-      
-      assert.equal(result, 
+
+      assert.equal(
+        result,
         '##..##..##..##..##..##..##..##..##..##..\n' +
-        '###...###...###...###...###...###...###.\n' +
-        '####....####....####....####....####....\n' +
-        '#####.....#####.....#####.....#####.....\n' +
-        '######......######......######......####\n' +
-        '#######.......#######.......#######.....'
+          '###...###...###...###...###...###...###.\n' +
+          '####....####....####....####....####....\n' +
+          '#####.....#####.....#####.....#####.....\n' +
+          '######......######......######......####\n' +
+          '#######.......#######.......#######.....',
       )
     })
   })

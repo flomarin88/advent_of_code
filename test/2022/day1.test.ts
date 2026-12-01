@@ -1,4 +1,4 @@
-import * as assert from 'assert'
+import * as assert from 'node:assert'
 import { Day1 } from '../../src/2022/day1'
 
 describe('2022 - Day 01', () => {

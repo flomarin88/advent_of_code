@@ -1,4 +1,4 @@
-import { Day } from '../day'
+import type { Day } from '../day'
 import { Day1 } from './day1'
 
 const days: Day[] = [new Day1()]

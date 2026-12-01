@@ -77,8 +77,8 @@ export function parseSubmit(html: string): SubmitResult {
     const hint = /too high/.test(text)
       ? 'high'
       : /too low/.test(text)
-      ? 'low'
-      : undefined
+        ? 'low'
+        : undefined
     const wait = text.match(/please wait (.*?) before/i)?.[1] ?? ''
     return { kind: 'wrong', hint, waitSeconds: parseWait(wait) }
   }

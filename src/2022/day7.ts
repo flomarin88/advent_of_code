@@ -109,7 +109,9 @@ export class Day7 extends Day {
     const diskSpaceFree = totalSizeAvailable - diskSpaceUsed
 
     const diskSpaceToFree = diskSpaceNeeded - diskSpaceFree
-    const folderSizes = this.getSizesWithAcc(this.root, []).sort((a, b) => b - a)
+    const folderSizes = this.getSizesWithAcc(this.root, []).sort(
+      (a, b) => b - a,
+    )
     return this.findMin(folderSizes, diskSpaceToFree)
   }
 
@@ -125,7 +127,7 @@ export class Day7 extends Day {
       case '..':
         this.currentFolder = this.currentFolder.parent ?? this.root
         break
-      default:
+      default: {
         const newFolder = this.currentFolder.folders.find(
           (f) => f.name === newFolderName,
         )
@@ -137,6 +139,7 @@ export class Day7 extends Day {
           )
         }
         break
+      }
     }
   }
 

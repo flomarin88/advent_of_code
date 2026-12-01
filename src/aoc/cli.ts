@@ -1,12 +1,24 @@
-import { spawnSync } from 'child_process'
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'fs'
-import { dirname, resolve } from 'path'
-import { pathToFileURL } from 'url'
+import { spawnSync } from 'node:child_process'
+import {
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  writeFileSync,
+} from 'node:fs'
+import { dirname, resolve } from 'node:path'
+import { pathToFileURL } from 'node:url'
 import { fetchInput, fetchPuzzle, postAnswer } from './client'
 import { DEFAULT_YEAR, paths, unlockTime } from './config'
-import { parsePuzzle, parseSubmit, Puzzle } from './html'
-import { Answer, readInput } from './input'
-import { DayState, loadState, Part, rejectReason, saveState } from './state'
+import { type Puzzle, parsePuzzle, parseSubmit } from './html'
+import { type Answer, readInput } from './input'
+import {
+  type DayState,
+  loadState,
+  type Part,
+  rejectReason,
+  saveState,
+} from './state'
 import { exampleTest, PART2_MARKER, solutionFile, testFile } from './templates'
 
 interface Args {
@@ -49,6 +61,12 @@ function resolveDay(args: Args): number {
 function write(file: string, content: string): void {
   mkdirSync(dirname(file), { recursive: true })
   writeFileSync(file, content)
+  if (file.endsWith('.ts')) biomeFix(file)
+}
+
+/** Les fichiers générés sortent conformes à biome.json (format + imports). */
+function biomeFix(file: string): void {
+  spawnSync('biome', ['check', '--write', file], { stdio: 'ignore' })
 }
 
 async function waitForUnlock(year: number, day: number): Promise<void> {
@@ -96,11 +114,14 @@ function addPart2(year: number, day: number, puzzle: Puzzle): void {
   const lines = content.split('\n')
   const at = lines.findIndex((l) => l.includes(PART2_MARKER))
   if (at === -1) {
-    console.log(`⚠️  marqueur ${PART2_MARKER} introuvable, à coller :\n${snippet}`)
+    console.log(
+      `⚠️  marqueur ${PART2_MARKER} introuvable, à coller :\n${snippet}`,
+    )
     return
   }
   lines.splice(at, 1, snippet)
   writeFileSync(file, lines.join('\n'))
+  biomeFix(file)
   console.log(
     `✏️  exemple partie 2 ajouté dans ${file}${
       part2.example ? '' : ' (repris de la partie 1)'
@@ -132,15 +153,26 @@ async function cmdNew(year: number, day: number, part: Part): Promise<void> {
     console.log(`ℹ️  ${test} existe déjà, inchangé`)
   } else {
     const p1 = puzzle.parts[0]
-    write(test, testFile(year, day, puzzle.title, exampleTest(1, p1?.example, p1?.expected)))
-    console.log(`✏️  ${test} — attendu : ${p1?.expected ?? '?'} (vérifie l'heuristique)`)
+    write(
+      test,
+      testFile(
+        year,
+        day,
+        puzzle.title,
+        exampleTest(1, p1?.example, p1?.expected),
+      ),
+    )
+    console.log(
+      `✏️  ${test} — attendu : ${p1?.expected ?? '?'} (vérifie l'heuristique)`,
+    )
   }
   console.log(`\n▶  pnpm dev ${day}      puis   pnpm submit ${day}`)
 }
 
 function cmdDev(year: number, day: number): void {
   const test = paths.test(year, day)
-  if (!existsSync(test)) throw new Error(`${test} absent : lance pnpm new ${day}`)
+  if (!existsSync(test))
+    throw new Error(`${test} absent : lance pnpm new ${day}`)
   spawnSync('vitest', ['--watch', test], { stdio: 'inherit' })
 }
 
@@ -155,7 +187,8 @@ function examplesPass(year: number, day: number, part: Part): boolean {
     stdio: ['ignore', 'pipe', 'pipe'],
     encoding: 'utf8',
   })
-  if (run.error) throw new Error(`impossible de lancer vitest : ${run.error.message}`)
+  if (run.error)
+    throw new Error(`impossible de lancer vitest : ${run.error.message}`)
   if (run.status !== 0) console.log(run.stdout + run.stderr)
   return run.status === 0
 }
@@ -165,8 +198,11 @@ async function cmdSubmit(args: Args, day: number): Promise<void> {
   const state = loadState(year, day)
   const part: Part = args.part ?? (state.parts[1].correct === undefined ? 1 : 2)
 
-  const mod = await import(pathToFileURL(resolve(paths.solution(year, day))).href)
-  const solve: (input: string) => Answer = mod[`part${part}`] ?? mod.default?.[`part${part}`]
+  const mod = await import(
+    pathToFileURL(resolve(paths.solution(year, day))).href
+  )
+  const solve: (input: string) => Answer =
+    mod[`part${part}`] ?? mod.default?.[`part${part}`]
   const start = performance.now()
   const result = solve(readInput(year, day))
   const ms = (performance.now() - start).toFixed(1)
@@ -182,7 +218,9 @@ async function cmdSubmit(args: Args, day: number): Promise<void> {
     return
   }
   if (!args.force && !examplesPass(year, day, part)) {
-    console.log('🛑 non envoyée : l’exemple échoue (ajoute --force pour passer outre)')
+    console.log(
+      '🛑 non envoyée : l’exemple échoue (ajoute --force pour passer outre)',
+    )
     process.exitCode = 1
     return
   }
@@ -203,11 +241,17 @@ async function cmdSubmit(args: Args, day: number): Promise<void> {
     case 'wrong': {
       ps.wrong.push(answer)
       const n = Number(answer)
-      if (outcome.hint === 'high') ps.tooHigh = Math.min(ps.tooHigh ?? Infinity, n)
-      if (outcome.hint === 'low') ps.tooLow = Math.max(ps.tooLow ?? -Infinity, n)
+      if (outcome.hint === 'high')
+        ps.tooHigh = Math.min(ps.tooHigh ?? Infinity, n)
+      if (outcome.hint === 'low')
+        ps.tooLow = Math.max(ps.tooLow ?? -Infinity, n)
       state.waitUntil = Date.now() + outcome.waitSeconds * 1000
-      const hint = outcome.hint ? ` (trop ${outcome.hint === 'high' ? 'haut' : 'bas'})` : ''
-      console.log(`❌ mauvaise réponse${hint} — attente ${outcome.waitSeconds}s`)
+      const hint = outcome.hint
+        ? ` (trop ${outcome.hint === 'high' ? 'haut' : 'bas'})`
+        : ''
+      console.log(
+        `❌ mauvaise réponse${hint} — attente ${outcome.waitSeconds}s`,
+      )
       process.exitCode = 1
       break
     }
@@ -227,7 +271,8 @@ async function cmdSubmit(args: Args, day: number): Promise<void> {
 
   if (outcome.kind === 'correct' || outcome.kind === 'alreadyDone') {
     const puzzle = await loadPuzzle(year, day)
-    if (part === 1 && existsSync(paths.test(year, day))) addPart2(year, day, puzzle)
+    if (part === 1 && existsSync(paths.test(year, day)))
+      addPart2(year, day, puzzle)
   }
 }
 
@@ -242,7 +287,8 @@ async function main(): Promise<void> {
   const args = parseArgs(process.argv.slice(2))
   switch (args.command) {
     case 'new':
-      if (args.day === undefined) throw new Error('précise le jour : pnpm new <jour> [a|b]')
+      if (args.day === undefined)
+        throw new Error('précise le jour : pnpm new <jour> [a|b]')
       return cmdNew(args.year, args.day, args.part ?? 1)
     case 'dev':
       return cmdDev(args.year, resolveDay(args))

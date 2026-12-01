@@ -1,4 +1,4 @@
-import { Day } from '../day'
+import type { Day } from '../day'
 import { Day1 } from './day1'
 import { Day2 } from './day2'
 import { Day3 } from './day3'

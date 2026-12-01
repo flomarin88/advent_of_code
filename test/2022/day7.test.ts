@@ -1,10 +1,11 @@
+import * as assert from 'node:assert'
 import { Day7 } from '../../src/2022/day7'
-import * as assert from 'assert'
 
 describe('2022 - Day 7', () => {
   const day = new Day7()
-  
-  const input = '$ cd /\n' +
+
+  const input =
+    '$ cd /\n' +
     '$ ls\n' +
     'dir a\n' +
     '14848514 b.txt\n' +
@@ -27,7 +28,7 @@ describe('2022 - Day 7', () => {
     '8033020 d.log\n' +
     '5626152 d.ext\n' +
     '7214296 k\n'
-  
+
   describe('Part 1', () => {
     it('returns big folders with their summed size', () => {
       const result = day.solveForPartOne(input)
@@ -35,11 +36,11 @@ describe('2022 - Day 7', () => {
       assert.equal(result, 95437)
     })
   })
-  
+
   describe('Part 2', () => {
     it('finds the folder to delete', () => {
       const result = day.solveForPartTwo(input)
-      
+
       assert.equal(result, 24933642)
     })
   })

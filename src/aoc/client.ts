@@ -1,4 +1,4 @@
-import { USER_AGENT, session } from './config'
+import { session, USER_AGENT } from './config'
 
 const BASE = 'https://adventofcode.com'
 

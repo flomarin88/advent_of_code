@@ -1,7 +1,7 @@
-import { existsSync } from 'fs'
+import { existsSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { paths } from '../src/aoc/config'
-import { Answer, normalize, readInput } from '../src/aoc/input'
+import { type Answer, normalize, readInput } from '../src/aoc/input'
 import { loadState } from '../src/aoc/state'
 
 /** Normalise un exemple écrit en template literal (saut de ligne initial/final). */
