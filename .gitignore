@@ -7,3 +7,6 @@ dist
 /resources/*
 !/resources/2022/
 !/resources/2023/
+
+# Journal du hook garde-bash (local)
+/.claude/logs/garde.jsonl
